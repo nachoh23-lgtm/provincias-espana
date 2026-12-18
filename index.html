@@ -81,7 +81,12 @@ h1 em{font-style:normal;color:var(--red)}
 .st span:nth-child(4){animation:glow 5s infinite}
 @keyframes glow{0%,100%{background:var(--paper);border-color:var(--line)}45%,70%{background:var(--red-soft);border-color:var(--red);color:var(--red-ink)}}
 .tip{margin-top:26px;color:var(--muted);font-size:13.5px}
-.reset-row{margin-top:48px;text-align:center;font-size:12.5px;color:#9A949D}
+.back-row{margin-top:48px;text-align:center}
+.back{display:inline-flex;align-items:center;gap:6px;padding:6px 8px;font-size:13px;color:#6B666E;text-decoration:none;border-radius:8px;transition:color .2s}
+.back span{display:inline-block;transition:transform .2s}
+@media (hover:hover){.back:hover{color:var(--ink);text-decoration:underline}.back:hover span{transform:translateX(-3px)}}
+@media (prefers-reduced-motion:reduce){.back span{transition:none}}
+.reset-row{margin-top:6px;text-align:center;font-size:12.5px;color:#9A949D}
 .reset{background:none;border:0;padding:6px 8px;font-size:12.5px;color:#9A949D;border-radius:8px;transition:color .2s}
 .reset.danger{color:var(--red)}
 @media (hover:hover){.reset:hover{color:var(--ink);text-decoration:underline}.reset.danger:hover{color:var(--red-ink)}}
@@ -322,6 +327,7 @@ function home(){
     </button>
   </div>
   <p class="tip">Siete comunidades son uniprovinciales (Asturias, Baleares, Cantabria, La Rioja, Madrid, Murcia y Navarra), así que esas preguntas son regalo.</p>
+  <div class="back-row"><a class="back" href="https://ignaciohc.com/"><span aria-hidden="true">←</span> Ignacio Hernández</a></div>
   <div class="reset-row">${S.confirm
     ?`<span>¿Borrar todo el progreso?</span> <button class="reset danger" data-act="reset-yes">Borrar</button> <button class="reset" data-act="reset-no">Cancelar</button>`
     :`<button class="reset" data-act="reset">Reiniciar progreso</button>`}</div>
